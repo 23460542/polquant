@@ -1,0 +1,12 @@
+/target/
+**/*.rs.bk
+Cargo.lock.tmp
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+*.log
+*.sqlite
+*.db
+*.parquet

@@ -1,0 +1,24 @@
+[
+  {
+    "symbol": "PQL",
+    "venue": "GpwMainMarket",
+    "currency": "PLN",
+    "start": "2026-01-02T08:00:00Z",
+    "open": "100.00",
+    "high": "101.20",
+    "low": "99.40",
+    "close": "100.80",
+    "volume": "12000"
+  },
+  {
+    "symbol": "PQL",
+    "venue": "GpwMainMarket",
+    "currency": "PLN",
+    "start": "2026-01-03T08:00:00Z",
+    "open": "100.80",
+    "high": "102.10",
+    "low": "100.10",
+    "close": "101.70",
+    "volume": "15000"
+  }
+]

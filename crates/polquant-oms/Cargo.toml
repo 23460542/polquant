@@ -1,0 +1,22 @@
+[package]
+name = "polquant-oms"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Paper order management for polquant."
+
+[dependencies]
+polquant-core = { path = "../polquant-core" }
+polquant-risk = { path = "../polquant-risk" }
+serde.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+chrono.workspace = true
+rust_decimal.workspace = true
+
+[lints]
+workspace = true

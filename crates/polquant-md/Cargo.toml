@@ -1,0 +1,21 @@
+[package]
+name = "polquant-md"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Market-data event distribution for polquant."
+
+[dependencies]
+polquant-core = { path = "../polquant-core" }
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+chrono.workspace = true
+rust_decimal.workspace = true
+
+[lints]
+workspace = true

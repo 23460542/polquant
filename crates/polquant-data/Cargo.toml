@@ -1,0 +1,23 @@
+[package]
+name = "polquant-data"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Provider-neutral market data access for polquant."
+
+[dependencies]
+async-trait.workspace = true
+chrono.workspace = true
+polquant-core = { path = "../polquant-core" }
+rust_decimal.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+tokio.workspace = true
+
+[lints]
+workspace = true

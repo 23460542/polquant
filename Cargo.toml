@@ -1,0 +1,47 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/polquant-core",
+    "crates/polquant-data",
+    "crates/polquant-md",
+    "crates/polquant-backtest",
+    "crates/polquant-strategy",
+    "crates/polquant-risk",
+    "crates/polquant-oms",
+    "crates/polquant-wats",
+    "crates/polquant-api",
+    "crates/polquant-cli",
+    "apps/server",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.76"
+license = "MIT"
+authors = ["polquant contributors"]
+
+[workspace.dependencies]
+anyhow = "1"
+async-trait = "0.1"
+chrono = { version = "0.4", features = ["serde"] }
+rust_decimal = { version = "1", features = ["serde"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "time"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+
+[workspace.lints.rust]
+rust_2018_idioms = { level = "warn", priority = -1 }
+unsafe_code = "forbid"
+unused_lifetimes = "warn"
+unused_qualifications = "warn"
+
+[workspace.lints.clippy]
+expect_used = "warn"
+panic = "warn"
+todo = "warn"
+unimplemented = "warn"
+unwrap_used = "warn"

@@ -1,0 +1,24 @@
+[package]
+name = "polquant-backtest"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Backtesting loop for polquant strategies and paper OMS."
+
+[dependencies]
+polquant-core = { path = "../polquant-core" }
+polquant-oms = { path = "../polquant-oms" }
+polquant-strategy = { path = "../polquant-strategy" }
+thiserror.workspace = true
+
+[dev-dependencies]
+chrono.workspace = true
+polquant-data = { path = "../polquant-data" }
+polquant-risk = { path = "../polquant-risk" }
+rust_decimal.workspace = true
+tokio.workspace = true
+
+[lints]
+workspace = true
