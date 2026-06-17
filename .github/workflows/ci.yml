@@ -15,6 +15,16 @@ jobs:
         uses: dtolnay/rust-toolchain@stable
         with:
           components: clippy, rustfmt
+          targets: wasm32-unknown-unknown
+
+      - name: Install Trunk
+        run: cargo install trunk --locked
+
+      - name: Build dashboard assets
+        run: cd apps/dashboard-ui && NO_COLOR=false trunk build --release
+
+      - name: Check dashboard WASM
+        run: cargo check -p polquant-dashboard-ui --target wasm32-unknown-unknown
 
       - name: Check formatting
         run: cargo fmt --all -- --check
@@ -24,3 +34,18 @@ jobs:
 
       - name: Run tests
         run: cargo test --workspace
+
+      - name: Install Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install frontend test dependencies
+        run: npm ci
+
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Playwright E2E
+        run: npm run test:e2e

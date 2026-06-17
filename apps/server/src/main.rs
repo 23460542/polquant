@@ -76,7 +76,13 @@ fn build_router(state: AppState) -> Router {
     Router::new()
         .route("/", get(dashboard))
         .route("/dashboard", get(dashboard))
+        .route("/dashboard/", get(dashboard))
         .route("/dashboard/app.js", get(dashboard_app_js))
+        .route("/dashboard/polquant-dashboard-ui.js", get(dashboard_app_js))
+        .route(
+            "/dashboard/polquant-dashboard-ui_bg.wasm",
+            get(dashboard_wasm),
+        )
         .route("/dashboard/styles.css", get(dashboard_styles_css))
         .route("/market", get(dashboard))
         .route("/instruments-page", get(dashboard))
@@ -301,8 +307,15 @@ async fn dashboard() -> Html<&'static str> {
 
 async fn dashboard_app_js() -> Response {
     static_response(
-        include_str!("../../dashboard-ui/dist/app.js"),
+        include_str!("../../dashboard-ui/dist/polquant-dashboard-ui.js"),
         "application/javascript; charset=utf-8",
+    )
+}
+
+async fn dashboard_wasm() -> Response {
+    static_bytes_response(
+        include_bytes!("../../dashboard-ui/dist/polquant-dashboard-ui_bg.wasm"),
+        "application/wasm",
     )
 }
 
@@ -315,6 +328,14 @@ async fn dashboard_styles_css() -> Response {
 
 fn static_response(body: &'static str, content_type: &'static str) -> Response {
     let mut response = body.into_response();
+    response
+        .headers_mut()
+        .insert(header::CONTENT_TYPE, HeaderValue::from_static(content_type));
+    response
+}
+
+fn static_bytes_response(body: &'static [u8], content_type: &'static str) -> Response {
+    let mut response = Bytes::from_static(body).into_response();
     response
         .headers_mut()
         .insert(header::CONTENT_TYPE, HeaderValue::from_static(content_type));
@@ -1100,6 +1121,40 @@ mod tests {
         let body = body_json(response).await?;
         assert_eq!(body["mode"], "paper");
         assert_eq!(body["live_trading_enabled"], false);
+        Ok(())
+    }
+
+    #[tokio::test]
+    async fn dashboard_static_assets_are_served() -> Result<(), Box<dyn std::error::Error>> {
+        let app = test_app()?;
+        let assets = [
+            ("/dashboard", "text/html"),
+            (
+                "/dashboard/polquant-dashboard-ui.js",
+                "application/javascript",
+            ),
+            ("/dashboard/styles.css", "text/css"),
+            (
+                "/dashboard/polquant-dashboard-ui_bg.wasm",
+                "application/wasm",
+            ),
+        ];
+
+        for (uri, expected_content_type) in assets {
+            let response = app
+                .clone()
+                .oneshot(Request::builder().uri(uri).body(Body::empty())?)
+                .await?;
+            assert_eq!(response.status(), StatusCode::OK);
+            let content_type = response
+                .headers()
+                .get(header::CONTENT_TYPE)
+                .ok_or("content-type should be present")?
+                .to_str()?;
+            assert!(content_type.starts_with(expected_content_type));
+            let body = to_bytes(response.into_body(), usize::MAX).await?;
+            assert!(!body.is_empty());
+        }
         Ok(())
     }
 

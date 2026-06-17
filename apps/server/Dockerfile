@@ -11,6 +11,11 @@ COPY apps/server ./apps/server
 COPY apps/dashboard-ui ./apps/dashboard-ui
 COPY data/sample ./data/sample
 
+RUN rustup target add wasm32-unknown-unknown \
+    && cargo install trunk --locked
+
+RUN cd apps/dashboard-ui && NO_COLOR=false trunk build --release
+
 RUN cargo build --release -p polquant-server
 
 FROM debian:bookworm-slim AS runtime

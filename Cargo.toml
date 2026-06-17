@@ -30,6 +30,7 @@ axum = { version = "0.7", features = ["ws"] }
 chrono = { version = "0.4", features = ["serde"] }
 csv = "1"
 duckdb = { version = "1.10503.1", features = ["bundled", "chrono", "serde_json"] }
+gloo-net = { version = "0.6", features = ["http"] }
 leptos = { version = "0.8.12", default-features = false }
 reqwest = { version = "0.13.4", default-features = false, features = ["charset", "cookies", "form", "http2", "rustls"] }
 rust_decimal = { version = "1", features = ["serde"] }
@@ -44,6 +45,8 @@ tower = { version = "0.5", features = ["util"] }
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt", "json"] }
 wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+web-sys = "0.3"
 
 [workspace.lints.rust]
 rust_2018_idioms = { level = "warn", priority = -1 }

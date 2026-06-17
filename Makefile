@@ -2,12 +2,14 @@ SHELL := /bin/sh
 
 CARGO ?= cargo
 COMPOSE ?= docker compose
+NPM ?= npm
+TRUNK ?= trunk
 API_URL ?= http://127.0.0.1:8080
 STOOQ_SYMBOLS ?= PKO,KGH
 STOOQ_FROM ?= 2024-01-01
 STOOQ_TO ?= 2024-01-31
 
-.PHONY: fmt lint test run docker-up docker-down ingest-sample ingest-stooq backtest-sample replay-wats-mock
+.PHONY: fmt lint test dashboard-check dashboard-build test-e2e run docker-up docker-down ingest-sample ingest-stooq backtest-sample replay-wats-mock
 
 fmt:
 	$(CARGO) fmt --all
@@ -18,10 +20,19 @@ lint:
 test:
 	$(CARGO) test --workspace
 
-run:
+dashboard-check:
+	$(CARGO) check -p polquant-dashboard-ui --target wasm32-unknown-unknown
+
+dashboard-build:
+	cd apps/dashboard-ui && NO_COLOR=false $(TRUNK) build --release
+
+test-e2e: dashboard-build
+	$(NPM) run test:e2e
+
+run: dashboard-build
 	$(CARGO) run -p polquant-server
 
-docker-up:
+docker-up: dashboard-build
 	$(COMPOSE) up --build server
 
 docker-down:

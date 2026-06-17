@@ -2290,8 +2290,16 @@ dependencies = [
 name = "polquant-dashboard-ui"
 version = "0.1.0"
 dependencies = [
+ "chrono",
+ "gloo-net",
  "leptos",
+ "polquant-core",
+ "rust_decimal",
+ "serde",
+ "serde_json",
  "wasm-bindgen",
+ "wasm-bindgen-futures",
+ "web-sys",
 ]
 
 [[package]]

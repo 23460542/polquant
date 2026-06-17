@@ -10,3 +10,6 @@ Thumbs.db
 *.sqlite
 *.db
 *.parquet
+node_modules/
+playwright-report/
+test-results/
