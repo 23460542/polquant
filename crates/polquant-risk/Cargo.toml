@@ -8,12 +8,13 @@ authors.workspace = true
 description = "Paper pre-trade risk checks for polquant."
 
 [dependencies]
+chrono.workspace = true
 polquant-core = { path = "../polquant-core" }
 rust_decimal.workspace = true
+serde.workspace = true
 thiserror.workspace = true
 
 [dev-dependencies]
-chrono.workspace = true
 
 [lints]
 workspace = true

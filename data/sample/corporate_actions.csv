@@ -1,0 +1,5 @@
+symbol,ex_date,action_type,amount,ratio,currency,notes,data_regime,is_synthetic
+PKO,2026-03-10,Dividend,2.10,,PLN,Synthetic dividend example,PreWats,true
+KGH,2026-04-15,Dividend,1.25,,PLN,Synthetic dividend example,PreWats,true
+CDR,2026-05-20,Split,,5.00,PLN,Synthetic split ratio example,PreWats,true
+LPP,2026-06-12,Split,,2.00,PLN,Synthetic split ratio example,PreWats,true

@@ -1,0 +1,7 @@
+*
+!.gitignore
+!README.md
+!duckdb/
+!duckdb/.gitkeep
+!parquet/
+!parquet/.gitkeep

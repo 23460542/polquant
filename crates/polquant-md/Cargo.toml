@@ -8,14 +8,15 @@ authors.workspace = true
 description = "Market-data event distribution for polquant."
 
 [dependencies]
+chrono.workspace = true
 polquant-core = { path = "../polquant-core" }
+rust_decimal.workspace = true
+serde.workspace = true
 thiserror.workspace = true
 tokio.workspace = true
 tracing.workspace = true
 
 [dev-dependencies]
-chrono.workspace = true
-rust_decimal.workspace = true
 
 [lints]
 workspace = true

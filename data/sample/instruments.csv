@@ -1,0 +1,11 @@
+instrument_id,symbol,isin,mic,venue,segment,instrument_type,currency,name,min_order_quantity,price_tick,data_regime,is_synthetic
+SYN-GPW-PKO,PKO,PLPKO0000008,XWAR,GPWMain,MainMarket,Equity,PLN,Synthetic PKO Bank,1,0.01,PreWats,true
+SYN-GPW-PEO,PEO,PLPEO0000001,XWAR,GPWMain,MainMarket,Equity,PLN,Synthetic Pekao,1,0.01,PreWats,true
+SYN-GPW-PKN,PKN,PLPKN0000000,XWAR,GPWMain,MainMarket,Equity,PLN,Synthetic ORLEN legacy PKN,1,0.01,PreWats,true
+SYN-GPW-KGH,KGH,PLKGH0000001,XWAR,GPWMain,MainMarket,Equity,PLN,Synthetic KGHM,1,0.01,PreWats,true
+SYN-GPW-CDR,CDR,PLCDR0000004,XWAR,GPWMain,MainMarket,Equity,PLN,Synthetic CD Projekt,1,0.01,PreWats,true
+SYN-GPW-ALE,ALE,PLALE0000009,XWAR,GPWMain,MainMarket,Equity,PLN,Synthetic Allegro,1,0.01,PreWats,true
+SYN-GPW-DNP,DNP,PLDNP0000005,XWAR,GPWMain,MainMarket,Equity,PLN,Synthetic Dino Polska,1,0.01,PreWats,true
+SYN-GPW-LPP,LPP,PLLPP0000003,XWAR,GPWMain,MainMarket,Equity,PLN,Synthetic LPP,1,0.10,PreWats,true
+SYN-GPW-PZU,PZU,PLPZU0000003,XWAR,GPWMain,MainMarket,Equity,PLN,Synthetic PZU,1,0.01,PreWats,true
+SYN-GPW-BDX,BDX,PLBDX0000004,XWAR,GPWMain,MainMarket,Equity,PLN,Synthetic Budimex,1,0.10,PreWats,true

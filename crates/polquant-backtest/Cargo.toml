@@ -8,16 +8,18 @@ authors.workspace = true
 description = "Backtesting loop for polquant strategies and paper OMS."
 
 [dependencies]
+chrono.workspace = true
 polquant-core = { path = "../polquant-core" }
 polquant-oms = { path = "../polquant-oms" }
 polquant-strategy = { path = "../polquant-strategy" }
+rust_decimal.workspace = true
+serde.workspace = true
+serde_json.workspace = true
 thiserror.workspace = true
 
 [dev-dependencies]
-chrono.workspace = true
 polquant-data = { path = "../polquant-data" }
 polquant-risk = { path = "../polquant-risk" }
-rust_decimal.workspace = true
 tokio.workspace = true
 
 [lints]

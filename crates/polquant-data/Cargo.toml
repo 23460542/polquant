@@ -7,16 +7,28 @@ license.workspace = true
 authors.workspace = true
 description = "Provider-neutral market data access for polquant."
 
+[features]
+default = []
+duckdb = ["dep:duckdb"]
+parquet = []
+stooq = ["dep:reqwest", "dep:sha2"]
+
 [dependencies]
 async-trait.workspace = true
 chrono.workspace = true
+csv.workspace = true
+duckdb = { workspace = true, optional = true }
 polquant-core = { path = "../polquant-core" }
+reqwest = { workspace = true, optional = true }
 rust_decimal.workspace = true
 serde.workspace = true
+serde_json.workspace = true
+sha2 = { workspace = true, optional = true }
 thiserror.workspace = true
 tracing.workspace = true
 
 [dev-dependencies]
+tempfile.workspace = true
 tokio.workspace = true
 
 [lints]

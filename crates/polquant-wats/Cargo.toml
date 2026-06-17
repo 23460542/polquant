@@ -8,8 +8,21 @@ authors.workspace = true
 description = "WATS readiness boundary for future GPW integration."
 
 [dependencies]
+async-trait.workspace = true
+chrono.workspace = true
 polquant-core = { path = "../polquant-core" }
+polquant-md = { path = "../polquant-md" }
+polquant-oms = { path = "../polquant-oms" }
+rust_decimal.workspace = true
+serde.workspace = true
+serde_json.workspace = true
 thiserror.workspace = true
+
+[dev-dependencies]
+polquant-backtest = { path = "../polquant-backtest" }
+polquant-risk = { path = "../polquant-risk" }
+polquant-strategy = { path = "../polquant-strategy" }
+tokio.workspace = true
 
 [lints]
 workspace = true

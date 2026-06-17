@@ -7,12 +7,23 @@ license.workspace = true
 authors.workspace = true
 description = "Terminal entry point for polquant."
 
+[[bin]]
+name = "polquant"
+path = "src/main.rs"
+
 [dependencies]
 anyhow.workspace = true
 chrono.workspace = true
 polquant-api = { path = "../polquant-api" }
 polquant-core = { path = "../polquant-core" }
-polquant-data = { path = "../polquant-data" }
+polquant-data = { path = "../polquant-data", features = ["stooq"] }
+polquant-md = { path = "../polquant-md" }
+polquant-observability = { path = "../polquant-observability" }
+polquant-oms = { path = "../polquant-oms" }
+polquant-risk = { path = "../polquant-risk" }
+polquant-wats = { path = "../polquant-wats" }
+rust_decimal.workspace = true
+serde.workspace = true
 serde_json.workspace = true
 tokio.workspace = true
 tracing.workspace = true

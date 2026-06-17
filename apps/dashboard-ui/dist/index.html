@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>polquant dashboard</title>
+  <link rel="stylesheet" href="/dashboard/styles.css">
+</head>
+<body>
+  <nav class="sidebar" aria-label="Dashboard navigation">
+    <h1>polquant</h1>
+    <a href="#market">Market</a>
+    <a href="#instruments">Instruments</a>
+    <a href="#chart">Chart</a>
+    <a href="#orderbook">Order book</a>
+    <a href="#strategy">Strategy lab</a>
+    <a href="#backtests">Backtests</a>
+    <a href="#portfolio">Portfolio/risk</a>
+    <a href="#wats">WATS readiness</a>
+    <a href="#observability">Observability</a>
+    <a href="#settings">Settings</a>
+  </nav>
+  <main>
+    <section id="market">
+      <div class="section-title"><h2>Market Overview</h2><span id="build-badge" class="badge">loading</span></div>
+      <div class="metrics">
+        <article><span>Health</span><strong id="health">loading</strong></article>
+        <article><span>Data Mode</span><strong id="data-mode">loading</strong></article>
+        <article><span>Instruments</span><strong id="instrument-count">0</strong></article>
+        <article><span>Live Tick</span><strong id="market-tick">connecting</strong></article>
+      </div>
+      <p id="provenance-note" class="note">Loading provenance.</p>
+    </section>
+
+    <section id="instruments">
+      <div class="section-title"><h2>Instrument Browser</h2><input id="instrument-filter" placeholder="Filter symbol or name"></div>
+      <div class="table-wrap"><table><thead><tr><th>Symbol</th><th>Name</th><th>Venue</th><th>Segment</th><th>Currency</th><th>Tick</th></tr></thead><tbody id="instrument-table"></tbody></table></div>
+    </section>
+
+    <section id="chart">
+      <div class="section-title"><h2>Chart</h2><div class="toolbar"><select id="chart-symbol"></select><button id="load-bars">Load</button></div></div>
+      <div class="chart-grid">
+        <svg id="close-chart" viewBox="0 0 720 220" role="img" aria-label="Close price chart"></svg>
+        <div class="table-wrap"><table><thead><tr><th>Date</th><th>Open</th><th>High</th><th>Low</th><th>Close</th><th>Volume</th></tr></thead><tbody id="bars-table"></tbody></table></div>
+      </div>
+    </section>
+
+    <section id="orderbook">
+      <div class="section-title"><h2>Order Book</h2><div class="toolbar"><select id="book-symbol"></select><button id="load-book">Load</button></div></div>
+      <div class="book-grid">
+        <div class="panel"><h3>Bids</h3><table><tbody id="bids"></tbody></table></div>
+        <div class="panel"><h3>Asks</h3><table><tbody id="asks"></tbody></table></div>
+      </div>
+    </section>
+
+    <section id="strategy">
+      <div class="section-title"><h2>Strategy Lab</h2><span id="backtest-status" class="badge">ready</span></div>
+      <div class="toolbar">
+        <select id="strategy-select">
+          <option value="Wig20Momentum">WIG20 momentum</option>
+          <option value="SectorNeutralRelativeStrength">Sector-neutral relative strength</option>
+          <option value="EventVolumeBreakout">Event-volume breakout</option>
+        </select>
+        <button id="run-backtest">Run backtest</button>
+      </div>
+    </section>
+
+    <section id="backtests">
+      <div class="section-title"><h2>Backtest Results</h2><span id="active-backtest" class="muted">none</span></div>
+      <div class="metrics">
+        <article><span>Total Return</span><strong id="bt-return">n/a</strong></article>
+        <article><span>Max Drawdown</span><strong id="bt-drawdown">n/a</strong></article>
+        <article><span>Orders Filled</span><strong id="bt-orders">n/a</strong></article>
+        <article><span>Signals</span><strong id="bt-signals">n/a</strong></article>
+      </div>
+      <svg id="equity-chart" viewBox="0 0 720 220" role="img" aria-label="Equity curve"></svg>
+      <div class="table-wrap"><table><thead><tr><th>Order</th><th>Symbol</th><th>Side</th><th>Status</th><th>Filled</th></tr></thead><tbody id="orders-table"></tbody></table></div>
+    </section>
+
+    <section id="portfolio">
+      <div class="section-title"><h2>Portfolio/Risk</h2><span id="order-stream" class="badge">connecting</span></div>
+      <div class="metrics">
+        <article><span>Equity</span><strong id="portfolio-equity">loading</strong></article>
+        <article><span>Cash</span><strong id="portfolio-cash">loading</strong></article>
+        <article><span>Risk Mode</span><strong id="risk-mode">loading</strong></article>
+        <article><span>Kill Switch</span><strong id="kill-switch">loading</strong></article>
+      </div>
+    </section>
+
+    <section id="wats">
+      <div class="section-title"><h2>WATS Readiness</h2><span class="danger">mock only</span></div>
+      <div class="table-wrap"><table><tbody id="wats-table"></tbody></table></div>
+    </section>
+
+    <section id="observability">
+      <div class="section-title"><h2>Observability</h2><button id="refresh-observability">Refresh</button></div>
+      <div class="metrics">
+        <article><span>Events/sec</span><strong id="metric-eps">0</strong></article>
+        <article><span>Missing Seq</span><strong id="metric-missing">0</strong></article>
+        <article><span>Recoveries</span><strong id="metric-recovery">0</strong></article>
+        <article><span>Signals</span><strong id="metric-signals">0</strong></article>
+      </div>
+      <div class="table-wrap"><table><thead><tr><th>Seq</th><th>Kind</th><th>Source</th><th>Subject</th><th>Outcome</th><th>Reason</th></tr></thead><tbody id="audit-table"></tbody></table></div>
+    </section>
+
+    <section id="settings">
+      <div class="section-title"><h2>Settings</h2><span id="storage-backend" class="badge">loading</span></div>
+      <div class="panel">
+        <h3>Public Data Import</h3>
+        <div class="toolbar">
+          <input id="stooq-symbols" value="PKO,KGH" aria-label="Stooq symbols">
+          <input id="stooq-from" value="2026-06-01" aria-label="From date">
+          <input id="stooq-to" value="2026-06-10" aria-label="To date">
+          <button id="import-stooq">Import Stooq</button>
+        </div>
+        <p id="import-status" class="note">No import has run in this browser session.</p>
+      </div>
+      <div class="table-wrap"><table><thead><tr><th>Source</th><th>Mode</th><th>Records</th><th>Imported</th><th>Notes</th></tr></thead><tbody id="sources-table"></tbody></table></div>
+    </section>
+  </main>
+  <div id="toast" role="status"></div>
+  <script src="/dashboard/app.js"></script>
+</body>
+</html>

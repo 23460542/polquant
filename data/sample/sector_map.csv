@@ -1,0 +1,11 @@
+symbol,sector,industry,data_regime,is_synthetic
+PKO,Financials,Synthetic banking,PreWats,true
+PEO,Financials,Synthetic banking,PreWats,true
+PKN,Energy,Synthetic fuels,PreWats,true
+KGH,Materials,Synthetic metals and mining,PreWats,true
+CDR,Consumer Discretionary,Synthetic gaming,PreWats,true
+ALE,Consumer Discretionary,Synthetic ecommerce,PreWats,true
+DNP,Consumer Staples,Synthetic retail,PreWats,true
+LPP,Consumer Discretionary,Synthetic apparel,PreWats,true
+PZU,Financials,Synthetic insurance,PreWats,true
+BDX,Industrials,Synthetic construction,PreWats,true

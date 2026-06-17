@@ -1,0 +1,20 @@
+[package]
+name = "polquant-observability"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Structured observability, audit, metrics, and replay stores for polquant."
+
+[dependencies]
+chrono.workspace = true
+polquant-core = { path = "../polquant-core" }
+polquant-md = { path = "../polquant-md" }
+polquant-oms = { path = "../polquant-oms" }
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+
+[lints]
+workspace = true

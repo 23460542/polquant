@@ -1,0 +1,11 @@
+index_symbol,symbol,effective_date,weight,data_regime,is_synthetic
+WIG20SYN,PKO,2026-01-02,0.1200,PreWats,true
+WIG20SYN,PEO,2026-01-02,0.0900,PreWats,true
+WIG20SYN,PKN,2026-01-02,0.1150,PreWats,true
+WIG20SYN,KGH,2026-01-02,0.1000,PreWats,true
+WIG20SYN,CDR,2026-01-02,0.0850,PreWats,true
+WIG20SYN,ALE,2026-01-02,0.0800,PreWats,true
+WIG20SYN,DNP,2026-01-02,0.1050,PreWats,true
+WIG20SYN,LPP,2026-01-02,0.0950,PreWats,true
+WIG20SYN,PZU,2026-01-02,0.1100,PreWats,true
+WIG20SYN,BDX,2026-01-02,0.0700,PreWats,true

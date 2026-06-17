@@ -1,0 +1,260 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f4f6f8;
+  color: #1c252b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr);
+}
+
+.sidebar {
+  min-height: 100vh;
+  padding: 22px 16px;
+  background: #132832;
+  color: #eff7fa;
+}
+
+.sidebar h1 {
+  margin: 0 0 22px;
+  font-size: 22px;
+  letter-spacing: 0;
+}
+
+.sidebar a {
+  display: flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 7px 10px;
+  margin-bottom: 4px;
+  border-radius: 6px;
+  color: #bfd0d7;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+  background: #21414f;
+  color: #fff;
+}
+
+main {
+  min-width: 0;
+  padding: 22px;
+  overflow: auto;
+}
+
+section {
+  margin: 0 0 28px;
+}
+
+.section-title {
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+h2 {
+  margin: 0;
+  font-size: 21px;
+  letter-spacing: 0;
+}
+
+h3 {
+  margin: 0 0 10px;
+  font-size: 15px;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.metrics article,
+.panel {
+  background: #fff;
+  border: 1px solid #d7e0e5;
+  border-radius: 8px;
+  padding: 13px;
+  box-shadow: 0 1px 2px rgba(12, 31, 39, 0.04);
+}
+
+.metrics span {
+  display: block;
+  color: #63747c;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.metrics strong {
+  display: block;
+  min-height: 30px;
+  margin-top: 3px;
+  font-size: 21px;
+  word-break: break-word;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+button,
+select,
+input {
+  min-height: 36px;
+  border: 1px solid #b9c8cf;
+  border-radius: 6px;
+  padding: 7px 10px;
+  background: #fff;
+  color: #1c252b;
+  font: inherit;
+}
+
+button {
+  background: #116b7d;
+  border-color: #116b7d;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 650;
+}
+
+button:hover { background: #0d5665; }
+
+input { min-width: 170px; }
+
+.table-wrap {
+  max-width: 100%;
+  overflow: auto;
+  border: 1px solid #d7e0e5;
+  border-radius: 8px;
+  background: #fff;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 9px 10px;
+  border-bottom: 1px solid #edf1f3;
+  text-align: left;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+th {
+  background: #ebf1f3;
+  color: #35454d;
+  font-weight: 700;
+}
+
+tr:last-child td { border-bottom: 0; }
+
+.chart-grid {
+  display: grid;
+  grid-template-columns: minmax(320px, 1.3fr) minmax(320px, 1fr);
+  gap: 12px;
+}
+
+svg {
+  width: 100%;
+  min-height: 220px;
+  border: 1px solid #d7e0e5;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.badge,
+.danger,
+.muted {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.badge {
+  background: #e8f6ed;
+  color: #116139;
+}
+
+.danger {
+  background: #ffecea;
+  color: #9f2a1f;
+}
+
+.muted {
+  background: #eef2f4;
+  color: #58676e;
+}
+
+.note {
+  color: #607179;
+  font-size: 13px;
+}
+
+#toast {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  max-width: min(420px, calc(100vw - 32px));
+  padding: 11px 13px;
+  border-radius: 8px;
+  background: #132832;
+  color: #fff;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 160ms ease, transform 160ms ease;
+  font-size: 13px;
+}
+
+#toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 860px) {
+  body { grid-template-columns: 1fr; }
+  .sidebar {
+    min-height: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .sidebar h1 {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+  .chart-grid,
+  .book-grid {
+    grid-template-columns: 1fr;
+  }
+  main { padding: 16px; }
+}

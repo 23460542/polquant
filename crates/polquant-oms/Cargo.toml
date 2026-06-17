@@ -8,15 +8,15 @@ authors.workspace = true
 description = "Paper order management for polquant."
 
 [dependencies]
+chrono.workspace = true
 polquant-core = { path = "../polquant-core" }
 polquant-risk = { path = "../polquant-risk" }
+rust_decimal.workspace = true
 serde.workspace = true
 thiserror.workspace = true
 tracing.workspace = true
 
 [dev-dependencies]
-chrono.workspace = true
-rust_decimal.workspace = true
 
 [lints]
 workspace = true
